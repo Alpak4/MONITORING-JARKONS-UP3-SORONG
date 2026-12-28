@@ -129,6 +129,10 @@
     CAUSE_LABELS,
     PERIODE_ORDER,
     INDIKASI_ORDER: ["GF", "OC", "UFR"],
+    // Dasar rekap gangguan FGTM di seluruh dashboard: hanya baris berindikasi OC atau GF (kolom M).
+    // Total gangguan = jumlah GF + OC. UFR & indikasi kosong tidak dihitung.
+    FGTM_CODES: ["GF", "OC"],
+    isFGTM(r) { return !!r && (r.indikasiKode === "GF" || r.indikasiKode === "OC"); },
     INDIKASI_LABELS: { GF: "GF (Ground Fault · 50G/51G)", OC: "OC (Over Current · 50/51)", UFR: "UFR (Under Frequency)" },
     records: [],
     source: "snapshot",

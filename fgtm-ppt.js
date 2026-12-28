@@ -101,7 +101,7 @@
   function normUlp(u){ var t=String(u||"").toLowerCase().replace(/^ulp\s+/,"").trim(); for(var i=0;i<ULP4.length;i++) if(ULP4[i].toLowerCase()===t) return ULP4[i]; return null; }
   function baseRecords(){
     var G=window.GangguanData; if(!G) return [];
-    return (G.records||[]).filter(function(r){ return !r.excluded && r.tgl && !isNaN(r.tgl) && r.tgl.getFullYear()===YEAR && normUlp(r.ulp); })
+    return (G.records||[]).filter(function(r){ return (G.isFGTM ? G.isFGTM(r) : !r.excluded) && r.tgl && !isNaN(r.tgl) && r.tgl.getFullYear()===YEAR && normUlp(r.ulp); })
       .map(function(r){ var o=Object.create(r); o.U=normUlp(r.ulp); o.kp=short(r.aset||r.sumber); o.m=r.tgl.getMonth(); o.d=r.tgl.getDate();
         o.u5 = r.u5 ? !!r.under5 : (r.durasiMin!=null && r.durasiMin<=5); o.id=(r.kode&&r.kode!=="X") && !/investigasi/i.test(r.detail||""); return o; });
   }

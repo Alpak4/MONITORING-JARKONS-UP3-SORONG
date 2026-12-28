@@ -33,12 +33,10 @@
   }
 
   function applyFilters(opts) {
-    const includeExcluded = opts && opts.includeExcluded;
+    const codes = (opts && opts.codes) || GD.FGTM_CODES;
     return ALL.filter((r) => {
-      // Seluruh halaman hanya merekap baris dengan indikasi proteksi terisi (GF/OC/UFR).
-      if (GD.INDIKASI_ORDER.indexOf(r.indikasiKode) === -1) return false;
-      // Kategori PEMBANGKIT & PADAM GARDU/JTR (kolom T) diabaikan, kecuali untuk rekap indikasi.
-      if (!includeExcluded && r.excluded) return false;
+      // Total gangguan = data gangguan berindikasi OC + GF (kolom M); sama di KPI, grafik, tabel & rekap indikasi.
+      if (codes.indexOf(r.indikasiKode) === -1) return false;
       if (state.periode !== "all" && r.periode !== state.periode) return false;
       if (state.ulp !== "all" && r.ulp !== state.ulp) return false;
       if (state.kode !== "all" && r.kode !== state.kode) return false;
@@ -448,9 +446,8 @@
   }
 
   function renderKinerja(allRows) {
-    // Kinerja FGTM hanya menghitung baris dengan indikasi proteksi terisi (GF/OC/UFR).
-    const codes = GD.INDIKASI_ORDER;
-    const rows = allRows.filter((r) => codes.indexOf(r.indikasiKode) !== -1);
+    // Kinerja FGTM dihitung dari data gangguan berindikasi OC + GF.
+    const rows = allRows.filter((r) => GD.isFGTM(r));
     const data = computeKinerja(rows);
     const champBox = $("#kinerja-champ");
     const sub = $("#kinerja-sub");
@@ -619,26 +616,27 @@
     });
   }
 
-  // ---------- Rekap Indikasi Proteksi FGTM (kolom M: GF/OC/UFR) ----------
+  // ---------- Rekap Indikasi Proteksi FGTM (kolom M: GF + OC = total gangguan) ----------
   function renderIndikasi(rows) {
-    const codes = GD.INDIKASI_ORDER;                 // ["GF","OC","UFR"]
-    const kept = rows.filter((r) => codes.indexOf(r.indikasiKode) !== -1);
+    const codes = GD.FGTM_CODES;                     // ["GF","OC"]
+    const kept = rows.filter((r) => GD.isFGTM(r));
+    const ufr = applyFilters({ codes: ["UFR"] }).length;   // informasi saja, di luar total
     const sub = $("#indikasi-sub");
     const kpi = $("#indikasi-kpi");
-    const totals = { GF: 0, OC: 0, UFR: 0 };
+    const totals = { GF: 0, OC: 0 };
     const byUlp = {};
     kept.forEach((r) => {
       totals[r.indikasiKode]++;
-      const b = byUlp[r.ulp] || (byUlp[r.ulp] = { GF: 0, OC: 0, UFR: 0 });
+      const b = byUlp[r.ulp] || (byUlp[r.ulp] = { GF: 0, OC: 0 });
       b[r.indikasiKode]++;
     });
     const grand = kept.length;
     const ulps = Object.keys(byUlp).sort((a, b) => {
-      const ta = totals && (byUlp[b].GF + byUlp[b].OC + byUlp[b].UFR) - (byUlp[a].GF + byUlp[a].OC + byUlp[a].UFR);
+      const ta = (byUlp[b].GF + byUlp[b].OC) - (byUlp[a].GF + byUlp[a].OC);
       return ta;
     });
 
-    sub.innerHTML = `Rekap gangguan FGTM berdasarkan indikasi proteksi kerja (kolom M). Hanya baris yang terisi <b>GF / OC / UFR</b> yang dihitung — total <b>${grand}</b> kejadian dari ${rows.length} baris.`;
+    sub.innerHTML = `Rekap gangguan FGTM berdasarkan indikasi proteksi kerja (kolom M): <b>GF + OC = ${grand} kejadian</b>, sama dengan Total Gangguan di atas.` + (ufr ? ` Indikasi UFR (${ufr} kejadian) tidak termasuk total.` : "");
 
     const pct = (v) => (grand ? Math.round((v / grand) * 100) : 0);
     const IND_C = { GF: "#E2231A", OC: "#1273C4", UFR: "#F4B400" };
@@ -651,8 +649,12 @@
     ).join("") + `<div class="ind-kpi" style="--c:#073B6B">
         <div class="ind-kpi-code">TOTAL</div>
         <div class="ind-kpi-num">${grand}</div>
-        <div class="ind-kpi-sub">Seluruh indikasi terisi</div>
-      </div>`;
+        <div class="ind-kpi-sub">GF + OC = Total Gangguan</div>
+      </div>` + (ufr ? `<div class="ind-kpi" style="--c:#B9C3CF;opacity:.85">
+        <div class="ind-kpi-code">UFR</div>
+        <div class="ind-kpi-num">${ufr}</div>
+        <div class="ind-kpi-sub">Under Frequency · di luar total</div>
+      </div>` : "");
 
     Charts.indikasiDonut($("#ch-indikasi-donut"), { codes, totals });
     Charts.indikasiUlp($("#ch-indikasi-ulp"), { codes, ulps, byUlp });
@@ -667,7 +669,7 @@
     renderTable(rows);
     renderMitigasi(rows);
     renderKinerja(rows);
-    renderIndikasi(applyFilters({ includeExcluded: true }));
+    renderIndikasi(rows);
     const ctx = [];
     if (state.periode !== "all") ctx.push(state.periode);
     if (state.ulp !== "all") ctx.push("ULP " + state.ulp);

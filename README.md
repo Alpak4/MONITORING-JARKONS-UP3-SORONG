@@ -1,5 +1,21 @@
 # Paket Update GitHub — Dashboard Gangguan PLN UP3 Sorong
-Tanggal: 26 November 2026 · Versi cache terbaru: ?v=20261126d
+Tanggal: 28 Desember 2026 · Versi cache terbaru: ?v=20261228b
+
+## Pembaruan 28 Desember 2026 (rev. b) — Total gangguan = data gangguan OC + GF
+- Total Gangguan kini dihitung sama di seluruh dashboard: **hanya baris berindikasi OC atau GF** (kolom M). Total = GF + OC.
+  - Menu Gangguan: KPI Total Gangguan, grafik, tabel, kinerja ULP, dan Rekap Indikasi Proteksi (kini GF · OC · TOTAL; UFR tampil sebagai informasi di luar total).
+  - Perbandingan volume gangguan per minggu dan PPT Evaluasi FGTM memakai dasar yang sama.
+  - Sebelumnya KPI tidak menghitung baris berkelompok PEMBANGKIT/PADAM GARDU-JTR, sedangkan rekap indikasi ikut menghitung UFR, sehingga angkanya berbeda.
+- File: index.html, data.js, app.js, mom-weekly.js, fgtm-ppt.js (TIMPA).
+
+## Pembaruan 28 Desember 2026 — Keterangan **Sumber data** di bawah setiap menu
+- Di bagian paling bawah setiap menu kini ada kotak **Sumber data menu ini**: nama spreadsheet, tab & gid, link publikasi (CSV),
+  tombol **Lihat data** (tabel di browser), **Unduh CSV**, **Salin link**, serta tanda **● live** / **○ data cadangan**
+  (Gangguan, ROW, Aset, AO) bila spreadsheet berhasil/tidak berhasil dibaca.
+- Menu: Gangguan, PPT Evaluasi FGTM, Pemeliharaan, ROW, Monitoring AO, Monitoring 4DX, Realisasi Workplan, Workplan Susut;
+  menu Kondisi Sistem UP3 diberi keterangan bahwa datanya diisi manual (tanpa spreadsheet).
+- Bila link spreadsheet di salah satu modul diganti, ubah juga daftar link di sumber-data.js.
+- File: index.html (TIMPA), sumber-data.js (BARU).
 
 ## Pembaruan 26 November 2026 (rev. e) — Format PPT baru menu Kondisi Sistem UP3
 - **⤓ Unduh PPT** (dan PPT pada backup per jam) kini memakai format "Progres Penormalan Kelistrikan Sistem Sorong - 26-11-2026 1649 WIT"

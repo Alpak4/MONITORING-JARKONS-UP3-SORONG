@@ -81,7 +81,7 @@
     const keyB = parseInt($("#mom-month-b").value, 10);
     const selectedUlp = $("#mom-ulp").value;
     const selectedJenis = $("#mom-jenis").value;
-    const rows = ALL.filter((r) =>
+    const rows = ALL.filter((r) => window.GangguanData.isFGTM(r) &&   // sama dengan Total Gangguan: OC + GF
       (selectedUlp === "all" || r.ulp === selectedUlp) &&
       (selectedJenis === "all" || r.aset === selectedJenis));
 
