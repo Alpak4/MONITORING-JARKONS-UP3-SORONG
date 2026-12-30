@@ -674,6 +674,32 @@ body.side-off .side-edge{display:inline-flex}
 .fp-tbl td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .fp-tbl tr:nth-child(even) td{background:#F7F9FC}
 .pt-bar{margin-top:4px}
+.pt-subbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.pt-subbar .pt-status{margin:0;flex:1}
+.pt-stf{display:flex;gap:6px;flex-wrap:wrap}
+.pt-stf button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;color:#0B3C6E;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.pt-stf button b{font-size:13px}
+.pt-stf button[aria-pressed="true"]{background:#0B3C6E;color:#fff;border-color:#0B3C6E}
+.pt-login{position:absolute;inset:0;z-index:600;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.pt-login__box{pointer-events:auto;width:min(340px,calc(100% - 32px));background:#fff;border-radius:12px;padding:18px;box-shadow:0 16px 48px rgba(7,59,107,.3);border-top:4px solid #FDB913}
+.pt-login__box[hidden]{display:none}
+.pt-login__box h4{margin:0 0 4px;font-size:15px;color:#0B3C6E}
+.pt-login__box p{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.pt-login__box input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #8DA3B9;border-radius:8px;margin-bottom:10px}
+.pt-login__box button{width:100%;font:inherit;font-size:14px;font-weight:800;color:#0B3C6E;background:#FDB913;border:0;border-radius:8px;padding:10px;cursor:pointer}
+.pt-login__msg{color:#B3261E!important;font-weight:600;min-height:1.2em;margin:8px 0 0!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pt-card{padding:0;overflow:hidden}
+.pt-card__btn{display:flex;gap:10px;align-items:center;flex:1;min-width:0;text-align:left;font:inherit;background:none;border:0;padding:10px;cursor:pointer}
+.pt-card__btn:disabled{cursor:default}
+.pt-card__a{padding-right:10px;flex:none}
+.pt-card .pt-live{padding:6px 9px;font-size:11.5px}
+.pt-st{font-weight:700}.pt-st--aktif{color:#0F7A3D!important}.pt-st--jeda{color:#9A5B00!important}.pt-st--mati{color:#6B7785!important}
+a.pt-loc{text-decoration:none;text-align:center}
+.pt-pop__s{font-weight:800}.pt-pop__s--aktif{color:#0F7A3D}.pt-pop__s--jeda{color:#9A5B00}.pt-pop__s--mati{color:#6B7785}
+.pt-tautan{width:100%;box-sizing:border-box;font:12px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;resize:none;margin:4px 0 8px}
+.pt-sec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+a.pt-a{text-decoration:none;display:inline-flex;align-items:center}
 .pt-f-q input{min-width:220px}
 .pt-filters input[type=search]{font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-transform:none;letter-spacing:0}
 .pt-count{font-size:12px;font-weight:800;color:#0B3C6E;background:#E8F0F9;border-radius:999px;padding:4px 10px}
@@ -1232,34 +1258,61 @@ span.pt-me-msg{display:inline;margin-left:8px}
   <main>
     <div class="panel pt-bar">
       <div class="pt-filters">
-        <label class="pt-f-q">Cari petugas <input type="search" id="pt-f-q" placeholder="Nama / jabatan"></label>
+        <label class="pt-f-q">Cari petugas <input type="search" id="pt-f-q" placeholder="Nama petugas"></label>
         <label>ULP <select id="pt-f-ulp"></select></label>
-        <span class="pt-count" id="pt-count" role="status">0 petugas</span>
+        <div class="pt-stf" id="pt-st" role="group" aria-label="Filter status">
+          <button type="button" data-s="aktif" aria-pressed="false"><i class="pt-dot pt-dot--live" aria-hidden="true"></i><b>0</b> Aktif</button>
+          <button type="button" data-s="jeda" aria-pressed="false"><i class="pt-dot pt-dot--baru" aria-hidden="true"></i><b>0</b> Tertunda</button>
+          <button type="button" data-s="mati" aria-pressed="false"><i class="pt-dot pt-dot--lama" aria-hidden="true"></i><b>0</b> Tidak aktif</button>
+        </div>
         <span class="pt-fbtn">
           <button type="button" class="btn-reset" id="pt-fit">⤢ Semua titik</button>
           <button type="button" class="btn-reset" id="pt-refresh">⟳ Perbarui</button>
           <button type="button" class="btn-reset" id="pt-manage" aria-haspopup="dialog">⚙ Kelola</button>
         </span>
       </div>
-      <div id="pt-status" class="pt-status pt-status--off" role="status" hidden></div>
+      <div class="pt-subbar"><span class="pt-count" id="pt-count" role="status">0 petugas</span><div id="pt-status" class="pt-status pt-status--off" role="status" hidden></div></div>
     </div>
 
     <div class="pt-grid">
       <div class="panel pt-mapbox">
         <div id="pt-map" class="pt-map" aria-label="Peta lokasi petugas"></div>
-        <div class="pt-track" id="pt-track"></div>
-        <div class="pt-hint" id="pt-hint">Lokasi live tiap petugas dibuka di Google Maps melalui tombol <b>Pantau live</b> pada daftar petugas.</div>
-        <div class="pt-legend"><span class="pt-lg-ulp"><i style="background:#1C7293"></i>Sorong Kota <i style="background:#E8A33D"></i>Aimas <i style="background:#C0392B"></i>Teminabuan <i style="background:#16456F"></i>Waisai</span></div>
+        <form class="pt-login" id="pt-login-form" autocomplete="off">
+          <div class="pt-login__box" id="pt-login" hidden>
+            <h4>Buka peta lokasi petugas</h4>
+            <p>Masukkan kode akses aplikasi Peta Lokasi Petugas UP3 Sorong.</p>
+            <label for="pt-kode" class="sr-only">Kode akses</label>
+            <input id="pt-kode" type="password" autocapitalize="characters" placeholder="Kode akses" required>
+            <button type="submit">Masuk</button>
+            <p class="pt-login__msg" id="pt-login-msg" role="alert"></p>
+          </div>
+        </form>
+        <div class="pt-hint" id="pt-hint" hidden>Belum ada petugas yang mengirim posisi.</div>
+        <div class="pt-legend"><span><i class="pt-dot pt-dot--live"></i>Aktif</span><span><i class="pt-dot pt-dot--baru"></i>Tertunda</span><span><i class="pt-dot pt-dot--lama"></i>Tidak aktif</span>
+          <span class="pt-lg-ulp"><i style="background:#1C7293"></i>Sorong Kota <i style="background:#E8A33D"></i>Aimas <i style="background:#C0392B"></i>Teminabuan <i style="background:#16456F"></i>Waisai</span></div>
       </div>
-      <div class="panel pt-side"><h3>Petugas</h3><div class="ph-sub">Petugas yang membagikan lokasi live dari akun Google Maps</div><ul class="pt-list" id="pt-list"></ul></div>
+      <div class="panel pt-side"><h3>Petugas</h3><div class="ph-sub">Klik petugas untuk menuju posisinya di peta</div><ul class="pt-list" id="pt-list"></ul></div>
     </div>
 
     <dialog id="pt-dlg" class="pt-dlg" aria-labelledby="pt-dlg-h">
       <div class="pt-dlg__head"><h3 id="pt-dlg-h">Kelola Live Location</h3><button type="button" class="pt-x" id="pt-dlg-close" aria-label="Tutup">×</button></div>
       <div class="pt-dlg__body">
         <section>
-          <h4>Petugas &amp; link berbagi lokasi Google Maps</h4>
-          <p class="ph-sub">Di HP petugas: Google Maps › foto profil › <b>Berbagi lokasi</b> › pilih durasi (mis. <i>Sampai Anda menonaktifkannya</i>) › <b>Salin ke papan klip</b>, lalu kirim link-nya ke admin untuk didaftarkan di sini.</p>
+          <h4>Tautan pendaftaran petugas</h4>
+          <p class="ph-sub">Kirim ke grup WhatsApp tim. Setiap petugas mendaftarkan HP masing-masing satu kali; setelah itu lokasinya tampil di peta ini.</p>
+          <textarea id="pt-tautan" class="pt-tautan" rows="2" readonly aria-label="Tautan pendaftaran"></textarea>
+          <div class="pt-gs-act"><button type="button" class="btn-reset" id="pt-tautan-copy">Salin tautan</button> <a class="btn-reset pt-a" id="pt-webapp" href="#" target="_blank" rel="noopener">Buka aplikasi Peta Lokasi Petugas ↗</a> <span class="pt-me-msg" id="pt-tautan-note"></span></div>
+        </section>
+        <section class="pt-sec">
+          <h4>Pengaturan</h4>
+          <div class="pt-form">
+            <label>Perbarui otomatis tiap <select id="pt-f-every"><option value="30">30 dtk</option><option value="60">1 mnt</option><option value="120">2 mnt</option><option value="300">5 mnt</option></select></label>
+            <div class="pt-c-act"><button type="button" class="btn-reset" id="pt-logout">Keluar / ganti kode akses</button></div>
+          </div>
+        </section>
+        <details class="pt-sec">
+          <summary>Link berbagi lokasi Google Maps (tambahan)</summary>
+          <p class="ph-sub">Petugas yang membagikan lokasi lewat Google Maps (maps.app.goo.gl/…). Lokasinya dibuka di Google Maps melalui tombol <b>Pantau live</b>, karena Google tidak membuka data koordinat fitur ini.</p>
           <div style="overflow:auto"><table class="pt-tbl"><thead><tr><th>Petugas</th><th>ULP</th><th>Link</th><th>Disimpan di</th><th></th></tr></thead><tbody id="pt-links"></tbody></table></div>
           <div class="pt-form pt-form--link">
             <label>Nama <input type="text" id="pt-l-nama"></label>
@@ -1267,37 +1320,7 @@ span.pt-me-msg{display:inline;margin-left:8px}
             <label>Jabatan / regu <input type="text" id="pt-l-jab"></label>
             <label>Link Google Maps <input type="url" id="pt-l-link" placeholder="https://maps.app.goo.gl/…"></label>
           </div>
-          <button type="button" class="btn-reset" id="pt-l-add">＋ Tambah petugas</button> <span class="pt-me-msg" id="pt-l-msg" role="status"></span>
-        </section>
-        <details>
-          <summary>Titik GPS di peta (opsional) — koneksi spreadsheet lokasi</summary>
-          <p class="ph-sub">Google tidak membuka data lokasi dari fitur Berbagi Lokasi, sehingga titik di peta hanya muncul dari petugas yang juga mengirim GPS lewat <b>Mode petugas</b> di bawah, ke spreadsheet lokasi (Google Apps Script).</p>
-          <div class="pt-form">
-            <label class="pt-span2">URL Web App Apps Script <input type="url" id="pt-c-url" spellcheck="false"></label>
-            <label>Kunci akses <input type="password" id="pt-c-key" autocomplete="off" spellcheck="false"></label>
-            <label>Jejak <select id="pt-f-hours"><option value="2">2 jam</option><option value="6">6 jam</option><option value="12">12 jam</option><option value="24">24 jam</option></select></label>
-            <label>Perbarui tiap <select id="pt-f-every"><option value="15">15 dtk</option><option value="30">30 dtk</option><option value="60">1 mnt</option><option value="300">5 mnt</option></select></label>
-            <div class="pt-c-act"><button type="button" class="side-btn ppt-btn" id="pt-c-save">Simpan &amp; hubungkan</button> <span class="pt-me-msg" id="pt-c-msg" role="status"></span></div>
-          </div>
-          <ol class="pt-steps">
-            <li>Buat spreadsheet Google baru › <b>Ekstensi › Apps Script</b> › tempel kode di bawah › ganti <code>GANTI-DENGAN-KUNCI-RAHASIA</code>.</li>
-            <li><b>Terapkan › Deployment baru › Aplikasi web</b> — Jalankan sebagai: Saya; Akses: Siapa saja › salin URL <code>/exec</code> ke kolom di atas.</li>
-            <li>Opsional: isi sheet <b>Petugas</b> (ID, Nama, ULP, Jabatan, Link Berbagi Lokasi Google Maps) agar daftar petugas sama di semua perangkat.</li>
-          </ol>
-          <div class="pt-gs-act"><button type="button" class="btn-reset" id="pt-gs-copy">Salin kode</button> <button type="button" class="btn-reset" id="pt-gs-dl">⤓ Unduh peta-apps-script.gs</button></div>
-          <textarea id="pt-gs" class="pt-gs" rows="10" readonly spellcheck="false" aria-label="Kode Apps Script"></textarea>
-        </details>
-        <details id="pt-me">
-          <summary>Mode petugas — kirim lokasi GPS dari HP ini</summary>
-          <div class="pt-form">
-            <label>Nama <input type="text" id="pt-me-nama" autocomplete="name"></label>
-            <label>ULP <select id="pt-me-ulp"></select></label>
-            <label>Jabatan / regu <input type="text" id="pt-me-jab"></label>
-            <label>Kirim tiap <select id="pt-me-every"><option value="30">30 dtk</option><option value="60">1 mnt</option><option value="120">2 mnt</option><option value="300">5 mnt</option></select></label>
-            <label class="pt-span2">Catatan (opsional) <input type="text" id="pt-me-ket" maxlength="200"></label>
-          </div>
-          <button type="button" class="pt-share" id="pt-share">▶ Mulai berbagi lokasi</button>
-          <div class="pt-me-msg" id="pt-me-msg" role="status"></div>
+          <button type="button" class="btn-reset" id="pt-l-add">＋ Tambah link</button> <span class="pt-me-msg" id="pt-l-msg" role="status"></span>
         </details>
       </div>
     </dialog>
@@ -1812,8 +1835,8 @@ span.pt-me-msg{display:inline;margin-left:8px}
 <script src="fgtm-ppt.js?v=20261228b"></script>
 <script src="kondisi.js?v=20261126d"></script>
 <script src="ppt-export.js?v=20261126c"></script>
-<script src="peta.js?v=20261230c"></script>
-<script src="sumber-data.js?v=20261230c"></script>
+<script src="peta.js?v=20261230d"></script>
+<script src="sumber-data.js?v=20261230d"></script>
 <script>
 (function(){
   var KEY="fgtm_side_off", b=document.body, narrow=matchMedia("(max-width:900px)");
@@ -1836,7 +1859,7 @@ span.pt-me-msg{display:inline;margin-left:8px}
       ao: {t:"Monitoring AO (Anggaran Operasi) 2026", l:"Pagu SKAO, pengadaan, kontrak, tagihan & pembayaran per kegiatan dan paket pekerjaan \u2014 data langsung dari spreadsheet."},
       fdx: {t:"Monitoring 4DX UP3 Sorong", l:"Target Lead Measure 2026 per ULP \u2014 skala tahunan, bulanan, mingguan, dan harian."},
       susut: {t:"Monitoring Workplan Susut", l:"Target WP UIW 2026 & realisasi kegiatan penurunan susut teknis UP3 Sorong \u2014 sheet WP UIW Target 2026 & SOR."},
-      peta: {t:"Peta Live Location", l:"Pemantauan lokasi live petugas lapangan yang dibagikan melalui fitur Berbagi Lokasi akun Google Maps."},
+      peta: {t:"Peta Live Location", l:"Pemantauan lokasi live petugas lapangan dari aplikasi Peta Lokasi Petugas UP3 Sorong (Google Apps Script)."},
       kondisi: {t:"Kondisi Sistem UP3 Sorong", l:"Progres penormalan kelistrikan Sistem Sorong \u2014 jumlah terdampak & sudah nyala, engine yang beroperasi, daerah terdampak, catatan, dan dokumentasi perbaikan."},
       fgtmppt: {t:"Download PPT Evaluasi Gangguan JTM (FGTM)", l:"Paparan mingguan evaluasi gangguan JTM UP3 Sorong \u2014 diisi otomatis dari data gangguan & ROW pada dashboard."},
       workplan: {t:"Monitoring Realisasi Workplan", l:"Realisasi pekerjaan workplan 2026 terhadap target lead measure tiap ULP \u2014 per bulan, kelompok pekerjaan, dan mitra pelaksana."}

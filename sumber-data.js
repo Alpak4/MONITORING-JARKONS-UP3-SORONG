@@ -32,6 +32,7 @@
     wpTarget:  {s:"Workplan Pemeliharaan 2026", k:"wp", t:"Target tahunan", g:"0"},
     wpReal:    {s:"Workplan Pemeliharaan 2026", k:"wp", t:"Realisasi harian", g:"869651897"},
     ssTarget:  {s:"Workplan Susut 2026", k:"susut", t:"WP UIW Target 2026", g:"0"},
+    petaWeb:   {s:"Peta Lokasi Petugas UP3 Sorong (Google Apps Script)", k:null, t:"Web App · lokasi petugas", url:"https://script.google.com/macros/s/AKfycbzUrvnUYknJY-17hWFcq4FMd5KaCAGZFDbZoZ8hHc77lkJzHpxbCsDCyDOll3bRcTDJaA/exec"},
     ssReal:    {s:"Workplan Susut 2026", k:"susut", t:"SOR (realisasi harian)", g:"1169472843"}
   };
   var VIEWS = {
@@ -43,11 +44,11 @@
     fdx:          {src:["fdx","wig"], note:"Target dari spreadsheet 4DX; realisasi WIG Keandalan dari sheet SOR. Realisasi lead measure 4DX diisi manual di menu ini."},
     workplan:     {src:["wpTarget","wpReal"]},
     susut:        {src:["ssTarget","ssReal","wpReal"], note:"Rekap susut dari Realisasi Workplan memakai tab Realisasi harian spreadsheet Workplan."},
-    peta:         {src:[], note:"Daftar petugas berasal dari link Berbagi Lokasi akun Google Maps yang didaftarkan di ⚙ Kelola (bawaan situs GitHub, sheet Petugas, atau browser ini). Lokasi live dibuka langsung di Google Maps, karena Google tidak menyediakan akses data untuk fitur tersebut. Titik GPS di peta (opsional) berasal dari spreadsheet lokasi Apps Script."},
+    peta:         {src:["petaWeb"], note:"Data diminta dengan kode akses (perintah ambilLokasi). Link Berbagi Lokasi Google Maps tambahan dibuka langsung di Google Maps."},
     kondisi:      {src:[], note:"Tidak memakai spreadsheet: data diisi manual di menu ini dan tersimpan di browser perangkat yang dipakai (termasuk backup per jam)."}
   };
-  function csv(d){ return P+K[d.k]+"/pub?"+(d.g!=null?"gid="+d.g+"&single=true&":"")+"output=csv"; }
-  function view(d){ return P+K[d.k]+"/pubhtml"+(d.g!=null?"?gid="+d.g+"&single=true":""); }
+  function csv(d){ if(d.url) return d.url; return P+K[d.k]+"/pub?"+(d.g!=null?"gid="+d.g+"&single=true&":"")+"output=csv"; }
+  function view(d){ if(d.url) return d.url; return P+K[d.k]+"/pubhtml"+(d.g!=null?"?gid="+d.g+"&single=true":""); }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function css(){
     if(document.getElementById("src-foot-css")) return;
@@ -79,7 +80,7 @@
       var badge=s==="live"?'<span class="src-foot__st src-foot__st--live" title="Data terbaru berhasil dibaca dari spreadsheet">● live</span>':(s==="snapshot"?'<span class="src-foot__st src-foot__st--snapshot" title="Spreadsheet belum/tidak terbaca; yang tampil data cadangan di dashboard">○ data cadangan</span>':"");
       return '<div class="src-foot__row"><div class="src-foot__name"><b>'+esc(d.s)+badge+'</b><span>Tab: '+esc(d.t)+(d.g!=null?" · gid "+d.g:"")+'</span></div>'+
         '<div class="src-foot__url" title="'+esc(u)+'">'+esc(u)+'</div>'+
-        '<div class="src-foot__act"><a href="'+esc(view(d))+'" target="_blank" rel="noopener">Lihat data</a><a href="'+esc(u)+'" target="_blank" rel="noopener">Unduh CSV</a><button type="button" data-copy="'+esc(u)+'">Salin link</button></div></div>'; }).join("");
+        '<div class="src-foot__act">'+(d.url?'':'<a href="'+esc(view(d))+'" target="_blank" rel="noopener">Lihat data</a>')+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+(d.url?"Buka aplikasi":"Unduh CSV")+'</a><button type="button" data-copy="'+esc(u)+'">Salin link</button></div></div>'; }).join("");
     box.innerHTML='<div class="src-foot__h">'+ICON+'Sumber data menu ini</div>'+rows+(cfg.note?'<div class="src-foot__note">'+esc(cfg.note)+'</div>':"");
   }
   function renderAll(){ Object.keys(VIEWS).forEach(render); }

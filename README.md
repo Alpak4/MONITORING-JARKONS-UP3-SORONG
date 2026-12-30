@@ -1,5 +1,15 @@
 # Paket Update GitHub — Dashboard Gangguan PLN UP3 Sorong
-Tanggal: 30 Desember 2026 · Versi cache terbaru: ?v=20261230c
+Tanggal: 30 Desember 2026 · Versi cache terbaru: ?v=20261230d
+
+## Pembaruan 30 Desember 2026 (rev. d) — Peta Live Location memakai Web App "Peta Lokasi Petugas"
+- Sumber data peta: Web App Apps Script UP3 Sorong
+  https://script.google.com/macros/s/AKfycbzUrvnUYknJY-17hWFcq4FMd5KaCAGZFDbZoZ8hHc77lkJzHpxbCsDCyDOll3bRcTDJaA/exec
+  (perintah ambilLokasi). Saat pertama dibuka, dashboard meminta **kode akses** yang sama dengan aplikasi tersebut (disimpan di browser).
+- Tampilan: filter (cari, ULP, status Aktif / Tertunda / Tidak aktif sesuai batas waktu dari Web App), peta, daftar petugas
+  (baterai, kontak terakhir, tombol Rute ke lokasi). Perbarui otomatis tiap 1 menit (dapat diubah di ⚙ Kelola).
+- ⚙ Kelola: tautan pendaftaran petugas (salin untuk grup WhatsApp), keluar/ganti kode akses, link Berbagi Lokasi Google Maps tambahan.
+- Kode Apps Script lama (peta-apps-script.gs) tidak dipakai lagi.
+- File: index.html, peta.js, sumber-data.js (TIMPA).
 
 ## Pembaruan 30 Desember 2026 (rev. c) — Tampilan Peta Live Location disederhanakan
 - Menu Peta kini hanya berisi **filter** (cari petugas, ULP), **peta**, dan **daftar petugas** yang membagikan lokasi live
