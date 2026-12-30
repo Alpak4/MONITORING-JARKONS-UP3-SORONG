@@ -1,5 +1,10 @@
 # Paket Update GitHub — Dashboard Gangguan PLN UP3 Sorong
-Tanggal: 30 Desember 2026 · Versi cache terbaru: ?v=20261230a
+Tanggal: 30 Desember 2026 · Versi cache terbaru: ?v=20261230b
+
+## Pembaruan 30 Desember 2026 (rev. b) — Link berbagi lokasi bawaan
+- Link Berbagi Lokasi Google Maps "Lokasi Live 1" (maps.app.goo.gl/PFmM3XKsyHffR5z4A) dipasang permanen di menu Peta
+  (BUILTIN_LINKS di peta.js) dan HANYA tampil bila dashboard dibuka dari https://alpak4.github.io/MONITORING-JARKONS-UP3-SORONG/.
+- File: index.html, peta.js (TIMPA).
 
 ## Pembaruan 30 Desember 2026 — Menu **Peta Live Location**
 - Menu baru di menu samping: peta (OpenStreetMap / citra satelit) posisi petugas lapangan, warna penanda per ULP, status

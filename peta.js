@@ -11,6 +11,13 @@
 (function () {
   "use strict";
   var DEFAULT_URL = "";               // isi URL Web App Apps Script (…/exec) agar otomatis untuk semua pengguna
+  // Link Berbagi Lokasi Google Maps bawaan — HANYA tampil di situs GitHub Pages milik UP3 Sorong (tidak di pratinjau/alamat lain).
+  var GITHUB_SITE = { host:"alpak4.github.io", path:"/monitoring-jarkons-up3-sorong" };
+  var BUILTIN_LINKS = [
+    { id:"lokasi-live-1", nama:"Lokasi Live 1", ulp:"", jabatan:"Berbagi lokasi Google Maps", link:"https://maps.app.goo.gl/PFmM3XKsyHffR5z4A?g_st=aw" }
+  ];
+  function onGithub(){ try{ return location.hostname.toLowerCase()===GITHUB_SITE.host && location.pathname.toLowerCase().indexOf(GITHUB_SITE.path)===0; }catch(e){ return false; } }
+  function builtin(){ return onGithub() ? BUILTIN_LINKS : []; }
   var LEAFLET_CSS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
   var LEAFLET_JS  = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
   var LS = { cfg:"peta_cfg_v1", links:"peta_links_v1", me:"peta_me_v1", queue:"peta_queue_v1" };
@@ -71,7 +78,7 @@
   /* ---------- gabungan daftar petugas (sheet Petugas + daftar lokal) ---------- */
   function people(){
     var by={}, add=function(o, src){ var id=o.id||slug(o.nama); if(!id) return; var p=by[id]||(by[id]={id:id}); ["nama","ulp","link","jabatan"].forEach(function(k){ if(o[k] && !p[k]) p[k]=o[k]; }); p.src=p.src?p.src+"+"+src:src; };
-    data.petugas.forEach(function(o){ add(o,"sheet"); }); lsGet(LS.links,[]).forEach(function(o){ add(o,"lokal"); });
+    builtin().forEach(function(o){ add(o,"bawaan"); }); data.petugas.forEach(function(o){ add(o,"sheet"); }); lsGet(LS.links,[]).forEach(function(o){ add(o,"lokal"); });
     data.latest.forEach(function(o){ var id=o.id||slug(o.nama), p=by[id]||(by[id]={id:id,nama:o.nama,ulp:o.ulp}); p.pos=o; if(!p.nama) p.nama=o.nama; if(!p.ulp) p.ulp=o.ulp; });
     return Object.keys(by).map(function(k){ return by[k]; });
   }
@@ -125,10 +132,10 @@
   /* ---------- daftar link Berbagi Lokasi Google Maps ---------- */
   function renderLinks(){
     var loc=lsGet(LS.links,[]), sheet=data.petugas.filter(function(p){ return p.link; });
-    var rows=sheet.map(function(p){ return {p:p, s:"sheet"}; }).concat(loc.map(function(p,i){ return {p:p, s:"lokal", i:i}; }));
+    var rows=builtin().map(function(p){ return {p:p, s:"bawaan"}; }).concat(sheet.map(function(p){ return {p:p, s:"sheet"}; })).concat(loc.map(function(p,i){ return {p:p, s:"lokal", i:i}; }));
     $("pt-links").innerHTML=rows.length ? rows.map(function(r){ var p=r.p;
       return '<tr><td><b>'+esc(p.nama)+'</b>'+(p.jabatan?'<small>'+esc(p.jabatan)+'</small>':'')+'</td><td>'+esc(p.ulp?"ULP "+p.ulp:"—")+'</td><td class="pt-url" title="'+esc(p.link)+'">'+esc(p.link)+'</td>'+
-        '<td><span class="pt-src pt-src--'+r.s+'">'+(r.s==="sheet"?"Spreadsheet":"Browser ini")+'</span></td><td class="pt-act"><a href="'+esc(p.link)+'" target="_blank" rel="noopener" class="pt-btn-s">Buka live</a>'+(r.s==="lokal"?'<button type="button" class="pt-x" data-act="dellink" data-i="'+r.i+'" aria-label="Hapus link '+esc(p.nama)+'">×</button>':'')+'</td></tr>'; }).join("")
+        '<td><span class="pt-src pt-src--'+r.s+'">'+(r.s==="bawaan"?"Bawaan (situs GitHub)":(r.s==="sheet"?"Spreadsheet":"Browser ini"))+'</span></td><td class="pt-act"><a href="'+esc(p.link)+'" target="_blank" rel="noopener" class="pt-btn-s">Buka live</a>'+(r.s==="lokal"?'<button type="button" class="pt-x" data-act="dellink" data-i="'+r.i+'" aria-label="Hapus link '+esc(p.nama)+'">×</button>':'')+'</td></tr>'; }).join("")
       : '<tr><td colspan="5" class="pt-empty">Belum ada link. Tambahkan di bawah, atau isi kolom Link pada sheet "Petugas" di spreadsheet lokasi.</td></tr>';
   }
   function addLink(){
