@@ -1,5 +1,11 @@
 # Paket Update GitHub — Dashboard Gangguan PLN UP3 Sorong
-Tanggal: 30 Desember 2026 · Versi cache terbaru: ?v=20261230b
+Tanggal: 30 Desember 2026 · Versi cache terbaru: ?v=20261230c
+
+## Pembaruan 30 Desember 2026 (rev. c) — Tampilan Peta Live Location disederhanakan
+- Menu Peta kini hanya berisi **filter** (cari petugas, ULP), **peta**, dan **daftar petugas** yang membagikan lokasi live
+  dari akun Google Maps; tiap petugas punya tombol **Pantau live ↗** (membuka lokasi live di Google Maps).
+- Pengelolaan (tambah petugas & link berbagi lokasi, koneksi spreadsheet GPS opsional, mode petugas) dipindah ke tombol **⚙ Kelola**.
+- File: index.html, peta.js, sumber-data.js (TIMPA).
 
 ## Pembaruan 30 Desember 2026 (rev. b) — Link berbagi lokasi bawaan
 - Link Berbagi Lokasi Google Maps "Lokasi Live 1" (maps.app.goo.gl/PFmM3XKsyHffR5z4A) dipasang permanen di menu Peta

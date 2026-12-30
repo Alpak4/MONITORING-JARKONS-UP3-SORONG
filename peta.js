@@ -61,7 +61,7 @@
   /* ---------- data dari Apps Script ---------- */
   async function fetchData(){
     var c=cfg();
-    if(!c.url){ setStatus("off","Belum terhubung ke spreadsheet lokasi — isi URL Web App di Pengaturan."); render(); return; }
+    if(!c.url){ setStatus("off",""); render(); return; }
     setStatus("load","Memuat posisi…");
     try{
       var u=c.url+(c.url.indexOf("?")>=0?"&":"?")+"key="+encodeURIComponent(c.key)+"&hours="+c.hours+"&_="+Date.now();
@@ -72,7 +72,7 @@
     }catch(e){ setStatus("err","Gagal memuat posisi: "+(e.message||e)+(lastOk?" · data terakhir "+ago(lastOk):"")); }
     render();
   }
-  function setStatus(k, t){ var s=$("pt-status"); if(!s) return; s.className="pt-status pt-status--"+k; s.textContent=t; }
+  function setStatus(k, t){ var s=$("pt-status"); if(!s) return; s.className="pt-status pt-status--"+k; s.textContent=t; s.hidden=(k==="off"); }
   function schedule(){ clearInterval(timer); timer=setInterval(function(){ if($("view-peta").classList.contains("on")) fetchData(); }, cfg().every*1000); }
 
   /* ---------- gabungan daftar petugas (sheet Petugas + daftar lokal) ---------- */
@@ -82,7 +82,8 @@
     data.latest.forEach(function(o){ var id=o.id||slug(o.nama), p=by[id]||(by[id]={id:id,nama:o.nama,ulp:o.ulp}); p.pos=o; if(!p.nama) p.nama=o.nama; if(!p.ulp) p.ulp=o.ulp; });
     return Object.keys(by).map(function(k){ return by[k]; });
   }
-  function visible(list){ var c=cfg(); return list.filter(function(p){ if(c.ulp!=="all" && p.ulp!==c.ulp) return false; if(c.onlyLive && (!p.pos || stOf(p.pos.t)==="lama")) return false; return true; }); }
+  var Q="";
+  function visible(list){ var c=cfg(), q=Q.toLowerCase(); return list.filter(function(p){ if(c.ulp!=="all" && p.ulp!==c.ulp) return false; if(q && (String(p.nama||"")+" "+String(p.jabatan||"")+" "+String(p.ulp||"")).toLowerCase().indexOf(q)<0) return false; return true; }); }
 
   /* ---------- render ---------- */
   function icon(p){ var st=stOf(p.pos.t), col=UCLR[p.ulp]||"#073B6B";
@@ -97,9 +98,9 @@
   function render(){
     if(!$("pt-list")) return;
     var all=people(), list=visible(all), withPos=list.filter(function(p){ return p.pos && isFinite(p.pos.lat) && isFinite(p.pos.lng); });
-    var cnt={live:0,baru:0,lama:0}; all.forEach(function(p){ if(p.pos) cnt[stOf(p.pos.t)]++; });
-    $("pt-k-live").textContent=cnt.live; $("pt-k-baru").textContent=cnt.baru; $("pt-k-lama").textContent=cnt.lama;
-    $("pt-k-link").textContent=all.filter(function(p){ return p.link; }).length;
+    $("pt-count").textContent=list.length+" petugas"+(list.length!==all.length?" dari "+all.length:"");
+    $("pt-hint").hidden = withPos.length>0;
+    $("pt-fit").disabled = withPos.length===0; $("pt-fit").title = withPos.length?"Tampilkan semua titik GPS":"Belum ada titik GPS di peta";
     if(map){
       layer.clearLayers();
       withPos.forEach(function(p){ var q=p.pos;
@@ -110,19 +111,21 @@
       drawTrack();
     }
     list.sort(function(a,b){ return (b.pos?b.pos.t:0)-(a.pos?a.pos.t:0) || String(a.nama).localeCompare(String(b.nama)); });
-    $("pt-list").innerHTML=list.length ? list.map(function(p){ var q=p.pos, st=q?stOf(q.t):"none";
-      return '<li class="pt-it'+(sel===p.id?" on":"")+'" data-id="'+esc(p.id)+'"><button type="button" class="pt-it__main" data-act="sel" data-id="'+esc(p.id)+'"'+(q?"":" disabled")+'>'+
-        '<span class="pt-dot pt-dot--'+st+'" aria-hidden="true"></span><span class="pt-it__n"><b>'+esc(p.nama||p.id)+'</b><small>'+esc(p.ulp?"ULP "+p.ulp:"—")+(p.jabatan?" · "+esc(p.jabatan):"")+'</small></span>'+
-        '<span class="pt-it__t">'+(q?esc(ago(q.t)):"belum kirim")+(q&&q.bat!=null&&q.bat!==""?'<small>🔋 '+esc(q.bat)+'%</small>':'')+'</span></button>'+
-        '<span class="pt-it__a">'+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener" title="Buka lokasi live di Google Maps">Google Maps</a>':'')+(q?'<a href="'+gmapsPoint(q.lat,q.lng)+'" target="_blank" rel="noopener" title="Titik terakhir di Google Maps">Titik</a>':'')+'</span></li>'; }).join("")
-      : '<li class="pt-empty">'+(cfg().url||lsGet(LS.links,[]).length?"Tidak ada petugas sesuai filter.":"Belum ada data. Hubungkan spreadsheet lokasi di Pengaturan, atau tambahkan link Berbagi Lokasi Google Maps.")+'</li>';
+    $("pt-list").innerHTML=list.length ? list.map(function(p){ var q=p.pos, st=q?stOf(q.t):"", col=UCLR[p.ulp]||"#073B6B";
+      return '<li class="pt-card'+(sel===p.id?" on":"")+'" data-id="'+esc(p.id)+'">'+
+        '<span class="pt-av" style="--c:'+col+'" aria-hidden="true">'+esc(initials(p.nama||p.id))+(q?'<i class="'+st+'"></i>':'')+'</span>'+
+        '<span class="pt-card__n"><b>'+esc(p.nama||p.id)+'</b><small>'+esc(p.ulp?"ULP "+p.ulp:"ULP belum diisi")+(p.jabatan?" · "+esc(p.jabatan):"")+'</small>'+
+          (q?'<small class="pt-gps">Titik GPS di peta · '+esc(ago(q.t))+'</small>':'')+'</span>'+
+        '<span class="pt-card__a">'+(p.link?'<a class="pt-live" href="'+esc(p.link)+'" target="_blank" rel="noopener" aria-label="Pantau lokasi live '+esc(p.nama||"")+' di Google Maps">Pantau live ↗</a>':'')+
+          (q?'<button type="button" class="pt-loc" data-act="sel" data-id="'+esc(p.id)+'">Lihat di peta</button>':'')+'</span></li>'; }).join("")
+      : '<li class="pt-empty">'+(all.length?"Tidak ada petugas sesuai filter.":"Belum ada petugas. Tambahkan link berbagi lokasi Google Maps petugas melalui tombol ⚙ Kelola.")+'</li>';
     renderLinks();
   }
   function fitAll(arr){ arr=arr||visible(people()).filter(function(p){ return p.pos; }); if(!map||!arr.length) return;
     var b=L.latLngBounds(arr.map(function(p){ return [p.pos.lat,p.pos.lng]; })); map.fitBounds(b.pad(0.25),{maxZoom:15}); }
   function select(id, fly){ sel=(sel===id && fly!==false)?null:id; var p=people().filter(function(x){ return x.id===id; })[0];
     if(sel && p && p.pos && map){ if(fly!==false) map.flyTo([p.pos.lat,p.pos.lng], Math.max(map.getZoom(),15),{duration:.6}); if(p._m) p._m.openPopup(); }
-    drawTrack(); Array.prototype.forEach.call(document.querySelectorAll("#pt-list .pt-it"), function(li){ li.classList.toggle("on", li.dataset.id===sel); }); }
+    drawTrack(); Array.prototype.forEach.call(document.querySelectorAll("#pt-list .pt-card"), function(li){ li.classList.toggle("on", li.dataset.id===sel); }); }
   function drawTrack(){ if(!trackLayer) return; trackLayer.clearLayers(); if(!sel) { $("pt-track").textContent=""; return; }
     var tr=(data.track[sel]||[]).filter(function(x){ return isFinite(x[1]) && isFinite(x[2]); }), p=people().filter(function(x){ return x.id===sel; })[0];
     if(tr.length>1){ var col=(p&&UCLR[p.ulp])||"#073B6B"; L.polyline(tr.map(function(x){ return [x[1],x[2]]; }),{color:col, weight:4, opacity:.75, dashArray:"6 6"}).addTo(trackLayer);
@@ -257,12 +260,16 @@
     inited=true;
     var c=cfg(), me=meCfg();
     fillSelect($("pt-f-ulp"),true); fillSelect($("pt-me-ulp"),false); fillSelect($("pt-l-ulp"),false);
-    $("pt-f-ulp").value=c.ulp; $("pt-f-live").checked=c.onlyLive; $("pt-f-every").value=String(c.every); $("pt-f-hours").value=String(c.hours);
+    $("pt-f-ulp").value=c.ulp; $("pt-f-every").value=String(c.every); $("pt-f-hours").value=String(c.hours);
     $("pt-c-url").value=lsGet(LS.cfg,{}).url||""; $("pt-c-url").placeholder=DEFAULT_URL||"https://script.google.com/macros/s/…/exec"; $("pt-c-key").value=c.key;
     $("pt-me-nama").value=me.nama||""; $("pt-me-ulp").value=me.ulp||""; $("pt-me-jab").value=me.jabatan||""; $("pt-me-every").value=String(me.every||60);
     $("pt-gs").value=GS;
     $("pt-f-ulp").onchange=function(){ setCfg({ulp:this.value}); firstFit=true; render(); };
-    $("pt-f-live").onchange=function(){ setCfg({onlyLive:this.checked}); render(); };
+    $("pt-f-q").oninput=function(){ Q=this.value.trim(); render(); };
+    var dlg=$("pt-dlg");
+    $("pt-manage").onclick=function(){ renderLinks(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); };
+    $("pt-dlg-close").onclick=function(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
+    dlg.addEventListener("click", function(e){ if(e.target===dlg && dlg.close) dlg.close(); });
     $("pt-f-every").onchange=function(){ setCfg({every:+this.value}); schedule(); };
     $("pt-f-hours").onchange=function(){ setCfg({hours:+this.value}); fetchData(); };
     $("pt-refresh").onclick=fetchData;
@@ -272,7 +279,7 @@
     $("pt-l-add").onclick=addLink;
     $("pt-gs-copy").onclick=function(){ var b=this; (navigator.clipboard?navigator.clipboard.writeText(GS):Promise.reject()).then(function(){ b.textContent="✓ Tersalin"; setTimeout(function(){ b.textContent="Salin kode"; },1800); }, function(){ $("pt-gs").select(); }); };
     $("pt-gs-dl").onclick=function(){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([GS],{type:"text/plain"})); a.download="peta-apps-script.gs"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000); };
-    $("view-peta").addEventListener("click", function(e){ var b=e.target.closest("[data-act]"); if(!b) return;
+    $("view-peta").addEventListener("click", function(e){ if(e.target.closest("a.pt-live")) return; var b=e.target.closest("[data-act]"); if(!b) return;
       if(b.dataset.act==="sel") select(b.dataset.id, true);
       if(b.dataset.act==="dellink"){ var a=lsGet(LS.links,[]); a.splice(+b.dataset.i,1); lsSet(LS.links,a); render(); } });
     try{ await loadLeaflet(); initMap(); }catch(e){ $("pt-map").innerHTML='<div class="pt-map-err">'+esc(e.message||e)+'</div>'; }

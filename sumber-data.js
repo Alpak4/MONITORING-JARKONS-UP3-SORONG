@@ -43,7 +43,7 @@
     fdx:          {src:["fdx","wig"], note:"Target dari spreadsheet 4DX; realisasi WIG Keandalan dari sheet SOR. Realisasi lead measure 4DX diisi manual di menu ini."},
     workplan:     {src:["wpTarget","wpReal"]},
     susut:        {src:["ssTarget","ssReal","wpReal"], note:"Rekap susut dari Realisasi Workplan memakai tab Realisasi harian spreadsheet Workplan."},
-    peta:         {src:[], note:"Posisi dari spreadsheet lokasi (Google Apps Script) yang diatur di Pengaturan menu ini; link Berbagi Lokasi Google Maps dibuka langsung di Google Maps (Google tidak menyediakan akses data untuk fitur tersebut)."},
+    peta:         {src:[], note:"Daftar petugas berasal dari link Berbagi Lokasi akun Google Maps yang didaftarkan di ⚙ Kelola (bawaan situs GitHub, sheet Petugas, atau browser ini). Lokasi live dibuka langsung di Google Maps, karena Google tidak menyediakan akses data untuk fitur tersebut. Titik GPS di peta (opsional) berasal dari spreadsheet lokasi Apps Script."},
     kondisi:      {src:[], note:"Tidak memakai spreadsheet: data diisi manual di menu ini dan tersimpan di browser perangkat yang dipakai (termasuk backup per jam)."}
   };
   function csv(d){ return P+K[d.k]+"/pub?"+(d.g!=null?"gid="+d.g+"&single=true&":"")+"output=csv"; }
