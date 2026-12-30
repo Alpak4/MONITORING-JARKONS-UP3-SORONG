@@ -1,5 +1,17 @@
 # Paket Update GitHub — Dashboard Gangguan PLN UP3 Sorong
-Tanggal: 28 Desember 2026 · Versi cache terbaru: ?v=20261228b
+Tanggal: 30 Desember 2026 · Versi cache terbaru: ?v=20261230a
+
+## Pembaruan 30 Desember 2026 — Menu **Peta Live Location**
+- Menu baru di menu samping: peta (OpenStreetMap / citra satelit) posisi petugas lapangan, warna penanda per ULP, status
+  Live ≤ 5 mnt / ≤ 30 mnt / > 30 mnt, filter ULP, jejak 2–24 jam, perbarui otomatis tiap 15 dtk – 5 mnt.
+- **Kirim Lokasi Saya**: petugas membuka menu ini di HP → Mulai berbagi lokasi → posisi GPS dikirim berkala (dengan antrean saat sinyal hilang).
+- **Link Berbagi Lokasi Google Maps**: daftar link maps.app.goo.gl tiap petugas → tombol Buka live (dibuka di Google Maps).
+  Google tidak menyediakan API untuk fitur Berbagi Lokasi, sehingga titiknya tidak dapat ditarik otomatis ke peta dashboard.
+- Penyimpanan posisi memakai spreadsheet Google + Apps Script (file **peta-apps-script.gs**, juga ada di menu: Pengaturan › Panduan pemasangan):
+  1. Buat spreadsheet baru › Ekstensi › Apps Script › tempel kode › ganti KUNCI.
+  2. Terapkan › Deployment baru › Aplikasi web › Jalankan sebagai: Saya · Akses: Siapa saja › salin URL …/exec.
+  3. Di menu Peta › Pengaturan: isi URL & kunci › Simpan & hubungkan (atau isi DEFAULT_URL di peta.js agar otomatis untuk semua).
+- File: index.html (TIMPA), peta.js (BARU), sumber-data.js (TIMPA), peta-apps-script.gs (untuk Apps Script, tidak perlu diunggah ke repo).
 
 ## Pembaruan 28 Desember 2026 (rev. b) — Total gangguan = data gangguan OC + GF
 - Total Gangguan kini dihitung sama di seluruh dashboard: **hanya baris berindikasi OC atau GF** (kolom M). Total = GF + OC.

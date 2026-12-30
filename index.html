@@ -673,6 +673,87 @@ body.side-off .side-edge{display:inline-flex}
 .fp-tbl th{background:#0B3C6E;color:#fff;text-align:left;padding:8px 10px;font-weight:700}
 .fp-tbl td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .fp-tbl tr:nth-child(even) td{background:#F7F9FC}
+.pt-bar{margin-top:4px}
+.pt-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.pt-kpis{grid-template-columns:repeat(2,1fr)}}
+.pt-kpi{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FAFCFE}
+.pt-kpi b{font-size:22px;color:var(--navy);line-height:1}
+.pt-kpi small{font-size:11.5px;color:var(--muted);font-weight:600}
+.pt-gm{width:18px;height:18px;border-radius:50%;background:#0067AC;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.pt-filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px}
+.pt-filters label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.pt-filters select,.pt-form input,.pt-form select{font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-transform:none;letter-spacing:0}
+.pt-filters .pt-chk{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--navy)}
+.pt-filters .ppt-btn{margin-left:auto;padding:8px 14px;font-size:12.5px}
+.pt-status{margin-top:10px;font-size:12px;font-weight:600;padding:7px 10px;border-radius:8px}
+.pt-status--ok{background:#E6F5EC;color:#0F7A3D}.pt-status--load{background:#EEF4FB;color:#0A4F8F}
+.pt-status--err{background:#FDECEA;color:#B3261E}.pt-status--off{background:#FFF6DF;color:#7A5A00}
+.pt-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;margin-top:14px}
+@media(max-width:1000px){.pt-grid{grid-template-columns:1fr}}
+.pt-mapbox{padding:0;overflow:hidden;position:relative}
+.pt-map{height:560px;background:#E9EFF5}
+@media(max-width:760px){.pt-map{height:420px}}
+.pt-map-err{padding:40px 20px;text-align:center;color:#B3261E;font-weight:600}
+.pt-track{position:absolute;left:58px;top:12px;z-index:500;background:rgba(7,59,107,.88);color:#fff;font-size:11.5px;font-weight:700;border-radius:8px;padding:5px 10px;pointer-events:none}
+.pt-track:empty{display:none}
+.pt-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);font-weight:600}
+.pt-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.pt-lg-ulp{margin-left:auto}.pt-lg-ulp i{border-radius:3px;margin-left:8px}
+.pt-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.pt-dot--live{background:#1F9D57;box-shadow:0 0 0 3px rgba(31,157,87,.2)}.pt-dot--baru{background:#E8A33D}.pt-dot--lama{background:#9AA6B2}.pt-dot--none{background:#fff;border:2px dashed #B9C3CF}
+.pt-side{display:flex;flex-direction:column;max-height:618px}
+.pt-list{list-style:none;margin:10px 0 0;padding:0;overflow:auto;flex:1}
+.pt-it{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.pt-it.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(18,115,196,.15)}
+.pt-it__main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;background:#fff;border:0;padding:9px 10px;cursor:pointer}
+.pt-it__main:disabled{cursor:default;opacity:.75}
+.pt-it__n b{display:block;font-size:13px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-it__n small,.pt-it__t small{display:block;font-size:11px;color:var(--muted)}
+.pt-it__t{font-size:11.5px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+.pt-it__a{display:flex;gap:6px;padding:0 10px 8px 30px}
+.pt-it__a:empty{display:none}
+.pt-it__a a,.pt-btn-s{font-size:11px;font-weight:700;color:#0067AC;background:#EEF4FB;border:1px solid #C9DCF0;border-radius:6px;padding:3px 8px;text-decoration:none;white-space:nowrap}
+.pt-empty{padding:14px;text-align:center;color:var(--muted);font-size:12.5px}
+.pt-mk-wrap{background:none;border:0}
+.pt-mk{width:34px;height:34px;border-radius:50%;background:var(--c);border:3px solid #9AA6B2;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#fff;font:800 11.5px 'Plus Jakarta Sans',system-ui,sans-serif}
+.pt-mk--live{border-color:#1F9D57;animation:ptPulse 2s infinite}.pt-mk--baru{border-color:#E8A33D}.pt-mk--lama{opacity:.7;filter:grayscale(.5)}
+@keyframes ptPulse{0%{box-shadow:0 0 0 0 rgba(31,157,87,.55)}70%{box-shadow:0 0 0 12px rgba(31,157,87,0)}100%{box-shadow:0 0 0 0 rgba(31,157,87,0)}}
+@media (prefers-reduced-motion: reduce){.pt-mk--live{animation:none}}
+.pt-pop{font:12px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;color:#10243B;min-width:190px}
+.pt-pop b{font-size:13.5px;color:#073B6B}.pt-pop__t{margin-top:4px;font-weight:700}.pt-pop__m,.pt-pop__k{color:#5B6573}.pt-pop__a{margin-top:6px}
+.pt-grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin-top:14px;align-items:start}
+@media(max-width:1000px){.pt-grid2{grid-template-columns:1fr}}
+.pt-grid2>.panel,.pt-grid>.panel{min-width:0}
+.pt-tag{font-size:10.5px;font-weight:700;color:#0067AC;background:#EEF4FB;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.pt-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:12px}
+@media(max-width:560px){.pt-form{grid-template-columns:1fr}}
+.pt-form label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.pt-form input,.pt-form select{width:100%;box-sizing:border-box}
+.pt-span2{grid-column:1/-1}
+.pt-share{margin-top:14px;width:100%;font:inherit;font-size:15px;font-weight:800;color:#fff;background:#1F9D57;border:0;border-radius:10px;padding:13px;cursor:pointer}
+.pt-share.on{background:#B3261E}
+#pt-me.sharing{border-color:#1F9D57;box-shadow:0 0 0 2px rgba(31,157,87,.18)}
+.pt-me-msg{display:block;margin-top:8px;font-size:12px;font-weight:600;color:#0F7A3D}
+span.pt-me-msg{display:inline;margin-left:8px}
+.pt-me-msg.err{color:#B3261E}
+.pt-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+.pt-tbl th{background:#0B3C6E;color:#fff;text-align:left;padding:7px 8px;font-size:11px;white-space:nowrap}
+.pt-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pt-tbl td small{display:block;color:var(--muted);font-size:11px}
+.pt-url{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px ui-monospace,monospace;color:#0B3C6E}
+.pt-src{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.pt-src--sheet{background:#E6F5EC;color:#0F7A3D}.pt-src--lokal{background:#FFF4E5;color:#8A5300}
+.pt-act{white-space:nowrap}
+.pt-x{width:24px;height:24px;margin-left:6px;border-radius:6px;border:1px solid #F3C9C4;background:#FDECEA;color:#B3261E;font-weight:800;cursor:pointer}
+.pt-form--link{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+#pt-l-add{margin-top:10px}
+.pt-setup{margin-top:14px}
+.pt-setup summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:13.5px}
+.pt-c-act{display:flex;align-items:flex-end}
+.pt-steps{margin:14px 0 8px;padding-left:20px;font-size:12.5px;color:#2B3B4E;line-height:1.6}
+.pt-steps code{font-size:11.5px;background:#EEF4FB;border-radius:4px;padding:1px 5px}
+.pt-gs-act{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pt-gs{width:100%;box-sizing:border-box;font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;background:#0C2E52;color:#E6EEF7;resize:vertical}
 .ks-foot{font-size:11.5px;color:var(--muted);margin-top:4px}
 .kn-ctl{margin-top:4px}
 .kn-ctl__row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
@@ -884,6 +965,10 @@ body.side-off .side-edge{display:inline-flex}
   <button class="tab" data-tab="kondisi" title="Progres penormalan kelistrikan Sistem Sorong">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
     Kondisi Sistem UP3
+  </button>
+  <button class="tab" data-tab="peta" title="Peta pemantauan lokasi live petugas lapangan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
+    Peta Live Location
   </button>
   <button class="tab on" data-tab="gangguan">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 L3 14 h7 l-1 8 10-12 h-7 z"/></svg>
@@ -1111,6 +1196,81 @@ body.side-off .side-edge{display:inline-flex}
   <div class="mit-grid" id="mitigasi"></div>
 </main>
 </div><!-- /view-gangguan -->
+
+<div id="view-peta" class="view">
+  <main>
+    <div class="panel pt-bar">
+      <div class="pt-kpis">
+        <div class="pt-kpi"><span class="pt-dot pt-dot--live" aria-hidden="true"></span><b id="pt-k-live">0</b><small>Live ≤ 5 mnt</small></div>
+        <div class="pt-kpi"><span class="pt-dot pt-dot--baru" aria-hidden="true"></span><b id="pt-k-baru">0</b><small>Update ≤ 30 mnt</small></div>
+        <div class="pt-kpi"><span class="pt-dot pt-dot--lama" aria-hidden="true"></span><b id="pt-k-lama">0</b><small>&gt; 30 mnt</small></div>
+        <div class="pt-kpi"><span class="pt-gm" aria-hidden="true">G</span><b id="pt-k-link">0</b><small>Link Google Maps</small></div>
+      </div>
+      <div class="pt-filters">
+        <label>ULP <select id="pt-f-ulp"></select></label>
+        <label>Jejak <select id="pt-f-hours"><option value="2">2 jam</option><option value="6">6 jam</option><option value="12">12 jam</option><option value="24">24 jam</option></select></label>
+        <label>Perbarui tiap <select id="pt-f-every"><option value="15">15 dtk</option><option value="30">30 dtk</option><option value="60">1 mnt</option><option value="300">5 mnt</option></select></label>
+        <label class="pt-chk"><input type="checkbox" id="pt-f-live"> Hanya ≤ 30 mnt</label>
+        <button type="button" class="btn-reset" id="pt-fit">⤢ Semua titik</button>
+        <button type="button" class="side-btn ppt-btn" id="pt-refresh">⟳ Perbarui</button>
+      </div>
+      <div id="pt-status" class="pt-status pt-status--off" role="status">—</div>
+    </div>
+
+    <div class="pt-grid">
+      <div class="panel pt-mapbox"><div id="pt-map" class="pt-map" aria-label="Peta posisi petugas"></div><div class="pt-track" id="pt-track"></div>
+        <div class="pt-legend"><span><i class="pt-dot pt-dot--live"></i>Live ≤ 5 mnt</span><span><i class="pt-dot pt-dot--baru"></i>≤ 30 mnt</span><span><i class="pt-dot pt-dot--lama"></i>&gt; 30 mnt</span>
+          <span class="pt-lg-ulp"><i style="background:#1C7293"></i>Sorong Kota <i style="background:#E8A33D"></i>Aimas <i style="background:#C0392B"></i>Teminabuan <i style="background:#16456F"></i>Waisai</span></div></div>
+      <div class="panel pt-side"><h3>Petugas</h3><div class="ph-sub">Klik nama untuk menuju posisinya &amp; melihat jejak</div><ul class="pt-list" id="pt-list"></ul></div>
+    </div>
+
+    <div class="pt-grid2">
+      <div class="panel" id="pt-me">
+        <h3>Kirim Lokasi Saya <span class="pt-tag">untuk petugas lapangan</span></h3>
+        <div class="ph-sub">Buka menu ini di HP, isi data, tekan <b>Mulai berbagi lokasi</b>, lalu biarkan browser tetap terbuka. Posisi GPS dikirim berkala ke spreadsheet lokasi dan tampil di peta.</div>
+        <div class="pt-form">
+          <label>Nama <input type="text" id="pt-me-nama" autocomplete="name" placeholder="Nama petugas"></label>
+          <label>ULP <select id="pt-me-ulp"></select></label>
+          <label>Jabatan / regu <input type="text" id="pt-me-jab" placeholder="mis. Yantek, Regu HAR"></label>
+          <label>Kirim tiap <select id="pt-me-every"><option value="30">30 dtk</option><option value="60">1 mnt</option><option value="120">2 mnt</option><option value="300">5 mnt</option></select></label>
+          <label class="pt-span2">Catatan (opsional) <input type="text" id="pt-me-ket" maxlength="200" placeholder="mis. Menuju Recloser Manelek"></label>
+        </div>
+        <button type="button" class="pt-share" id="pt-share">▶ Mulai berbagi lokasi</button>
+        <div class="pt-me-msg" id="pt-me-msg" role="status"></div>
+      </div>
+      <div class="panel">
+        <h3>Link Berbagi Lokasi Google Maps</h3>
+        <div class="ph-sub">Link dari fitur <b>Berbagi lokasi</b> Google Maps (maps.app.goo.gl/…) tiap petugas. Google tidak menyediakan akses data untuk fitur ini, sehingga titiknya tidak bisa ditarik ke peta di atas; tombol <b>Buka live</b> membuka posisi live-nya di Google Maps.</div>
+        <div style="overflow:auto"><table class="pt-tbl"><thead><tr><th>Petugas</th><th>ULP</th><th>Link</th><th>Disimpan di</th><th></th></tr></thead><tbody id="pt-links"></tbody></table></div>
+        <div class="pt-form pt-form--link">
+          <label>Nama <input type="text" id="pt-l-nama"></label>
+          <label>ULP <select id="pt-l-ulp"></select></label>
+          <label>Jabatan <input type="text" id="pt-l-jab"></label>
+          <label class="pt-span2">Link Google Maps <input type="url" id="pt-l-link" placeholder="https://maps.app.goo.gl/…"></label>
+        </div>
+        <button type="button" class="btn-reset" id="pt-l-add">＋ Tambah link</button> <span class="pt-me-msg" id="pt-l-msg" role="status"></span>
+      </div>
+    </div>
+
+    <details class="panel pt-setup">
+      <summary>⚙ Pengaturan koneksi &amp; panduan pemasangan spreadsheet lokasi</summary>
+      <div class="pt-form">
+        <label class="pt-span2">URL Web App Apps Script <input type="url" id="pt-c-url" spellcheck="false"></label>
+        <label>Kunci akses <input type="password" id="pt-c-key" autocomplete="off" spellcheck="false"></label>
+        <div class="pt-c-act"><button type="button" class="side-btn ppt-btn" id="pt-c-save">Simpan &amp; hubungkan</button> <span class="pt-me-msg" id="pt-c-msg" role="status"></span></div>
+      </div>
+      <ol class="pt-steps">
+        <li>Buat spreadsheet Google baru (mis. "Lokasi Petugas UP3 Sorong"), lalu buka <b>Ekstensi › Apps Script</b>.</li>
+        <li>Hapus isi editor, tempel kode di bawah, lalu ganti <code>GANTI-DENGAN-KUNCI-RAHASIA</code> dengan kunci Anda sendiri.</li>
+        <li><b>Terapkan › Deployment baru › Aplikasi web</b> — Jalankan sebagai: <b>Saya</b>; Yang memiliki akses: <b>Siapa saja</b>. Izinkan akses saat diminta.</li>
+        <li>Salin URL yang berakhiran <code>/exec</code>, isi di kolom URL di atas beserta kuncinya, lalu klik <b>Simpan &amp; hubungkan</b>. Lakukan juga di HP petugas (atau isi <code>DEFAULT_URL</code> di peta.js agar URL otomatis untuk semua).</li>
+        <li>Opsional: isi sheet <b>Petugas</b> (ID, Nama, ULP, Jabatan, Link Berbagi Lokasi Google Maps) agar daftar link tampil sama di semua perangkat.</li>
+      </ol>
+      <div class="pt-gs-act"><button type="button" class="btn-reset" id="pt-gs-copy">Salin kode</button> <button type="button" class="btn-reset" id="pt-gs-dl">⤓ Unduh peta-apps-script.gs</button></div>
+      <textarea id="pt-gs" class="pt-gs" rows="12" readonly spellcheck="false" aria-label="Kode Apps Script"></textarea>
+    </details>
+  </main>
+</div>
 
 <div id="view-kondisi" class="view">
   <main>
@@ -1620,7 +1780,8 @@ body.side-off .side-edge{display:inline-flex}
 <script src="fgtm-ppt.js?v=20261228b"></script>
 <script src="kondisi.js?v=20261126d"></script>
 <script src="ppt-export.js?v=20261126c"></script>
-<script src="sumber-data.js?v=20261228a"></script>
+<script src="peta.js?v=20261230a"></script>
+<script src="sumber-data.js?v=20261230a"></script>
 <script>
 (function(){
   var KEY="fgtm_side_off", b=document.body, narrow=matchMedia("(max-width:900px)");
@@ -1643,6 +1804,7 @@ body.side-off .side-edge{display:inline-flex}
       ao: {t:"Monitoring AO (Anggaran Operasi) 2026", l:"Pagu SKAO, pengadaan, kontrak, tagihan & pembayaran per kegiatan dan paket pekerjaan \u2014 data langsung dari spreadsheet."},
       fdx: {t:"Monitoring 4DX UP3 Sorong", l:"Target Lead Measure 2026 per ULP \u2014 skala tahunan, bulanan, mingguan, dan harian."},
       susut: {t:"Monitoring Workplan Susut", l:"Target WP UIW 2026 & realisasi kegiatan penurunan susut teknis UP3 Sorong \u2014 sheet WP UIW Target 2026 & SOR."},
+      peta: {t:"Peta Live Location", l:"Pemantauan posisi petugas lapangan secara live \u2014 lokasi GPS yang dikirim petugas dari menu ini dan link Berbagi Lokasi Google Maps."},
       kondisi: {t:"Kondisi Sistem UP3 Sorong", l:"Progres penormalan kelistrikan Sistem Sorong \u2014 jumlah terdampak & sudah nyala, engine yang beroperasi, daerah terdampak, catatan, dan dokumentasi perbaikan."},
       fgtmppt: {t:"Download PPT Evaluasi Gangguan JTM (FGTM)", l:"Paparan mingguan evaluasi gangguan JTM UP3 Sorong \u2014 diisi otomatis dari data gangguan & ROW pada dashboard."},
       workplan: {t:"Monitoring Realisasi Workplan", l:"Realisasi pekerjaan workplan 2026 terhadap target lead measure tiap ULP \u2014 per bulan, kelompok pekerjaan, dan mitra pelaksana."}
@@ -1664,6 +1826,7 @@ body.side-off .side-edge{display:inline-flex}
       if(name==="workplan" && window.Workplan){ window.Workplan.init(); }
       if(name==="fgtmppt" && window.FGTMPPT){ window.FGTMPPT.initView(); }
       if(name==="kondisi" && window.KondisiSistem){ window.KondisiSistem.init(); }
+      if(name==="peta" && window.PetaLive){ window.PetaLive.init(); }
       if(name==="susut" && window.Susut){ window.Susut.init(); }
       window.scrollTo(0,0);
     }
